@@ -71,7 +71,7 @@ export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
     logErrorsPlugin(),
-    mode === 'development' && componentTaggerPlugin(),
+    mode === 'development' ? componentTaggerPlugin() : undefined,
   ].filter(Boolean),
   build: {
     outDir: "backend/public",
